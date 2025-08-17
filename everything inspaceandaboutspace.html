@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Everything In Space - Legendary, Mythic, Expert & Grand Master</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0a0a23; color: #fff; margin: 0; line-height:1.45; }
+        .navbar { background: #08102a; padding: 1em; display: flex; gap: .6em; justify-content:center; flex-wrap:wrap; }
+        .navbar button { background: linear-gradient(180deg,#1b1b4a,#121233); color: #fff; border: none; padding: 0.7em 1.2em; border-radius: 8px; cursor: pointer; font-weight: 700; box-shadow:0 4px 14px rgba(0,0,0,.6); }
+        .navbar button.active { background: linear-gradient(180deg,#ffd700,#ffcf2a); color: #08102a; transform:translateY(-2px); }
+        .container { max-width:1200px; margin: 1.5rem auto; padding: 0 1rem; }
+        .screen { display: none; padding: 1.5rem; border-radius: 10px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+        .screen.active { display: block; }
+        .section { margin-bottom: 1.6rem; }
+        .btn-group { margin-top: 0.8rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+        .btn-group button { background:#222245; border: none; color:#fff; padding:.5rem .8rem; border-radius:6px; cursor:pointer; font-weight:600; }
+        .btn-group button:hover { background:#2f2f6b; }
+        h1, h2 { color: #ffd700; margin:0 0 .6rem 0; }
+        .legendary { border-left: 6px solid #ffd700; padding-left: 1rem; }
+        .mythic { border-left: 6px solid #00ffe7; padding-left: 1rem; }
+        .expert { border-left: 6px solid #ff6f00; padding-left: 1rem; }
+        .grandmaster { border-left: 6px solid #ff007f; padding-left: 1rem; }
+        ul { margin: .5rem 0 0 1.1rem; }
+        li { margin-bottom: .35rem; }
+        small.note { color:#cfcfcf; display:block; margin-top:.4rem; }
+        .emoji { margin-right:.4rem }
+        @media(max-width:700px){ .navbar{gap:.4rem} .container{padding:0 .6rem} }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <button onclick="showScreen('heavenly')" id="btn-heavenly" class="active">Heavenly Bodies</button>
+        <button onclick="showScreen('universe')" id="btn-universe">Universe</button>
+        <button onclick="showScreen('galaxy')" id="btn-galaxy">Galaxy</button>
+        <button onclick="showScreen('extras')" id="btn-extras">Extras</button>
+
+        <button onclick="showScreen('components')" id="btn-components">Components</button>
+    </div>
+
+    <div class="container">
+        <div id="heavenly" class="screen active legendary">
+            <h1>Heavenly Bodies — Legendary</h1>
+
+            <div class="section">
+                <h2>Planets</h2>
+                <p>Planets are large bodies orbiting stars. They vary by composition, atmosphere and potential for life.</p>
+                <ul>
+                    <li>Terrestrial: Mercury, Venus, Earth, Mars — rocky, often solid surfaces.</li>
+                    <li>Gas giants: Jupiter, Saturn — massive, thick H/He envelopes.</li>
+                    <li>Ice giants: Uranus, Neptune — volatile ices, strong winds.</li>
+                    <li>Dwarf planets: Pluto, Eris, Ceres — small, often icy/rocky.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Earth','Earth is the only known planet with abundant liquid water and life.')">Earth</button>
+                    <button onclick="info('Mars','Mars has polar ice caps, the largest volcano (Olympus Mons), and evidence of ancient water.')">Mars</button>
+                    <button onclick="info('Jupiter','Jupiter is the largest planet; its strong gravity shapes the solar system and hosts the Great Red Spot.')">Jupiter</button>
+                    <button onclick="info('Venus','Venus has a dense CO₂ atmosphere and a runaway greenhouse effect; hottest planet.')">Venus</button>
+                </div>
+                <small class="note">Tip: click the buttons for quick facts.</small>
+            </div>
+
+            <div class="section">
+                <h2>Moons</h2>
+                <p>Natural satellites range from barren rocks to ocean worlds with potential habitability.</p>
+                <ul>
+                    <li>Earth's Moon — tidal effects, historical human exploration.</li>
+                    <li>Europa — icy shell, subsurface ocean candidate.</li>
+                    <li>Titan — dense nitrogen atmosphere, methane lakes.</li>
+                    <li>Ganymede — largest moon, intrinsic magnetic field.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Europa','Europa likely has a salty subsurface ocean; prime target for life-search missions.')">Europa</button>
+                    <button onclick="info('Titan','Titan has a thick atmosphere and liquid methane lakes — a prebiotic chemistry lab.')">Titan</button>
+                    <button onclick="info('Ganymede','Ganymede is the largest moon and may host a subsurface ocean.')">Ganymede</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Small bodies & Rings</h2>
+                <ul>
+                    <li>Asteroids — rocky remnants, main belt between Mars & Jupiter.</li>
+                    <li>Comets — icy bodies from Kuiper Belt/Oort Cloud with tails when heated.</li>
+                    <li>Meteoroids/meteorites — small space rocks that sometimes reach surfaces.</li>
+                    <li>Planetary rings — collections of ice/rock around giant planets.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Comets','Comets release gas and dust when heated, producing visible tails.')">Comets</button>
+                    <button onclick="info('Asteroids','Asteroids are remnants of planet formation; some are resources for mining.')">Asteroids</button>
+                    <button onclick="info('Rings','Rings consist of countless particles; Saturn has the most spectacular system.')">Rings</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="universe" class="screen mythic">
+            <h1>The Universe — Mythic & Expert</h1>
+
+            <div class="section">
+                <h2>🌌 Detailed Guide to Every Component in Space</h2>
+
+                <h3>1. Fundamental Ingredients of the Universe</h3>
+                <ul>
+                    <li><strong>🔹 Ordinary Matter (Baryonic Matter)</strong><br>
+                        What it is: Matter made of protons, neutrons, electrons — everything we see (stars, planets, humans).<br>
+                        Fact: Makes up only ~5% of the universe; the rest is invisible (dark matter & dark energy).
+                    </li>
+                    <li><strong>🔹 Dark Matter</strong><br>
+                        What it is: Invisible, mysterious matter that doesn’t emit light but has gravity.<br>
+                        Evidence: Galaxies rotate too fast for visible matter alone → extra mass must exist.<br>
+                        Fact: ~27% of the universe; still not directly detected—likely exotic particles.
+                    </li>
+                    <li><strong>🔹 Dark Energy</strong><br>
+                        What it is: A force causing the accelerated expansion of the universe.<br>
+                        Fact: ~68% of the universe. Discovered in 1998 when distant supernovae showed expansion is speeding up.
+                    </li>
+                    <li><strong>🔹 Radiation (Light)</strong><br>
+                        Types: Radio, microwave, infrared, visible, ultraviolet, X-rays, gamma rays.<br>
+                        Fact: Light from the Sun takes ~8 minutes to reach Earth.
+                    </li>
+                    <li><strong>🔹 Neutrinos</strong><br>
+                        Tiny, nearly massless particles produced in stars and nuclear reactions.<br>
+                        Fact: Trillions pass through your body every second without harm.
+                    </li>
+                    <li><strong>🔹 Cosmic Rays</strong><br>
+                        High-energy particles (protons, atomic nuclei) from supernovae, quasars, etc.<br>
+                        Fact: Can damage spacecraft electronics and astronauts’ DNA.
+                    </li>
+                    <li><strong>🔹 Gravitational Waves</strong><br>
+                        Ripples in spacetime from merging black holes or neutron stars.<br>
+                        Discovered: First detected in 2015 (LIGO). Fact: Einstein predicted them in 1916.
+                    </li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Ordinary Matter','Everything you can see is baryonic matter — stars, planets, dust, gas.')">Ordinary Matter</button>
+                    <button onclick="info('Dark Matter','Dark matter reveals itself via gravity (galaxy rotation curves, lensing).')">Dark Matter</button>
+                    <button onclick="info('Gravitational Waves','Gravitational waves are measured by detectors like LIGO and Virgo.')">Gravitational Waves</button>
+                </div>
+
+                <h3>2. Large-Scale Structures</h3>
+                <ul>
+                    <li><strong>🔹 Cosmic Web</strong> — filaments of galaxies and dark matter forming a network; galaxies cluster along it.</li>
+                    <li><strong>🔹 Superclusters</strong> — gigantic groups of galaxy clusters (e.g., Laniakea housing the Milky Way).</li>
+                    <li><strong>🔹 Galaxy Clusters</strong> — hundreds to thousands of galaxies bound by gravity (e.g., Virgo Cluster).</li>
+                    <li><strong>🔹 Galaxies</strong> — spiral, elliptical, irregular, dwarf; each hosts stars, gas, dust and often a central black hole.</li>
+                    <li><strong>🔹 Intergalactic Medium</strong> — thin gas/plasma between galaxies containing much of the ordinary matter.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Cosmic Web','The cosmic web formed from tiny density variations after the Big Bang, amplified by gravity.')">Cosmic Web</button>
+                    <button onclick="info('Laniakea','Laniakea is the supercluster containing the Milky Way; its scale is hundreds of millions of light-years.')">Laniakea</button>
+                </div>
+
+                <h3>3. Stars and Stellar Remnants</h3>
+                <ul>
+                    <li><strong>Protostars</strong> — forming stars in collapsing gas clouds; surround disks where planets form.</li>
+                    <li><strong>Main Sequence Stars</strong> — hydrogen-fusing stars like the Sun; most of a star's life spent here.</li>
+                    <li><strong>Red Dwarfs</strong> — small, cool, very long-lived; most common star type (~70%).</li>
+                    <li><strong>Giants & Supergiants</strong> — huge luminous stars; Betelgeuse is ~700× Sun radius.</li>
+                    <li><strong>White Dwarfs</strong> — dense remnants of medium-mass stars (a teaspoon = tons).</li>
+                    <li><strong>Neutron Stars</strong> — ultra-dense remnants; a sugar-cube weighs billions of tons.</li>
+                    <li><strong>Black Holes</strong> — stellar to supermassive; Sagittarius A* sits at our galaxy center.</li>
+                    <li><strong>Star Clusters</strong> — open (young) and globular (ancient dense spheres).</li>
+                    <li><strong>Nebulae</strong> — gas/dust clouds: star-forming, planetary nebulae, supernova remnants.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Protostars','Protostars accumulate mass from a surrounding disk; planets can form in that disk.')">Protostars</button>
+                    <button onclick="info('Neutron Stars','Neutron stars are compact and can become pulsars emitting beams of radiation.')">Neutron Stars</button>
+                </div>
+
+                <h3>4. Solar System Objects</h3>
+                <ul>
+                    <li><strong>Stars</strong> — our Sun, a G-type main-sequence star ~4.6 billion years old.</li>
+                    <li><strong>Planets</strong> — rocky: Mercury, Venus, Earth, Mars; gas giants: Jupiter, Saturn; ice giants: Uranus, Neptune.</li>
+                    <li><strong>Moons</strong> — >200; Europa (ocean), Titan (methane lakes), Ganymede (largest).</li>
+                    <li><strong>Dwarf Planets</strong> — Pluto, Eris, Ceres, Makemake, Haumea.</li>
+                    <li><strong>Asteroids & Comets</strong> — rocky and icy remnants; comets grow tails near the Sun.</li>
+                    <li><strong>Meteoroids/Meteors/Meteorites</strong> — space rocks, atmospheric streaks, and survivors on ground.</li>
+                    <li><strong>Rings</strong> — Saturn’s rings are thin and composed mostly of ice and rock.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Europa Details','Europa is a prime astrobiology target due to its suspected subsurface ocean.')">Europa Details</button>
+                    <button onclick="info('Halley','Halley\\'s Comet returns roughly every 76 years and is a famous periodic comet.')">Halley's Comet</button>
+                </div>
+
+                <h3>5. Exoplanetary Systems</h3>
+                <ul>
+                    <li><strong>Exoplanets</strong> — planets beyond our Sun: Super-Earths, Hot Jupiters, Mini-Neptunes, Earth-like candidates.</li>
+                    <li><strong>Exomoons</strong> — moons around exoplanets; few candidates exist but they could be habitable.</li>
+                    <li><strong>Debris Disks</strong> — dusty remnants around young stars, analogues to our Kuiper Belt.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Kepler Mission','Kepler discovered thousands of exoplanet candidates using transits.')">Kepler Mission</button>
+                    <button onclick="info('TESS','TESS searches bright nearby stars for transiting planets ideal for follow-up.')">TESS</button>
+                </div>
+
+                <h3>6. Exotic Cosmic Phenomena</h3>
+                <ul>
+                    <li><strong>Supernovae</strong> — explosive deaths of massive stars, creating heavy elements and remnants.</li>
+                    <li><strong>Hypernovae & GRBs</strong> — extreme explosions and bursts; GRBs are brightest electromagnetic events.</li>
+                    <li><strong>Quasars & Blazars</strong> — active galactic nuclei powered by accreting supermassive black holes.</li>
+                    <li><strong>Magnetars</strong> — neutron stars with trillion-fold magnetic fields.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('GRBs','Gamma-ray bursts release enormous energy in seconds and are detected across the universe.')">GRBs</button>
+                    <button onclick="info('Quasars','Quasars can outshine host galaxies and are markers of early universe activity.')">Quasars</button>
+                </div>
+
+                <h3>7. Cosmic Backgrounds</h3>
+                <ul>
+                    <li><strong>CMB</strong> — Cosmic Microwave Background: relic radiation from the Big Bang; strong evidence for ~13.8 billion year age.</li>
+                    <li><strong>Cosmic Neutrino Background</strong> — relic neutrinos from the early universe (theoretical/indirect).</li>
+                    <li><strong>Infrared & X-ray backgrounds</strong> — integrated emission from galaxies and energetic sources.</li>
+                </ul>
+
+                <h3>8. Human-Made Components</h3>
+                <ul>
+                    <li><strong>Satellites</strong> — communications, navigation, Earth observation; >9,000 active satellites (2025).</li>
+                    <li><strong>Space Stations</strong> — ISS, Tiangong; ISS continuously inhabited since 2000.</li>
+                    <li><strong>Space Probes</strong> — Voyager 1 (farthest human-made object), New Horizons (Pluto flyby).</li>
+                    <li><strong>Space Debris</strong> — thousands of tracked objects; collision risk for active spacecraft.</li>
+                </ul>
+
+                <h3>9. Speculative Components</h3>
+                <ul>
+                    <li><strong>Wormholes</strong> — Hypothetical shortcuts in spacetime. Fact: Allowed in Einstein’s equations but unproven.</li>
+                    <li><strong>White Holes</strong> — Opposite of black holes (theoretical); would expel matter.</li>
+                    <li><strong>Multiverse</strong> — Idea our universe may be one of many. Purely theoretical.</li>
+                    <li><strong>Strange Matter</strong> — Hypothetical matter made of strange quarks; could exist inside neutron stars.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>Official Resources — NASA & ESA</h3>
+                <p>Trusted sites for mission updates, data, education and images.</p>
+                <div class="btn-group">
+                    <button onclick="window.open('https://www.nasa.gov', '_blank', 'noopener')">NASA — Home</button>
+                    <button onclick="window.open('https://science.nasa.gov', '_blank', 'noopener')">NASA — Science</button>
+                    <button onclick="window.open('https://www.nasa.gov/missions', '_blank', 'noopener')">NASA — Missions</button>
+
+                    <button onclick="window.open('https://www.esa.int', '_blank', 'noopener')">ESA — Home</button>
+                    <button onclick="window.open('https://sci.esa.int', '_blank', 'noopener')">ESA — Science & Tech</button>
+                    <button onclick="window.open('https://www.esa.int/Science_Exploration', '_blank', 'noopener')">ESA — Space Science</button>
+                </div>
+                <small class="note">Opens in a new tab. Use these for authoritative articles, mission pages, datasets and learning resources.</small>
+            </div>
+
+            <div class="btn-group">
+                <button onclick="info('Components Overview','This section collects detailed, categorized descriptions of all major components in space.')">Overview</button>
+                <button onclick="info('Sources','Content synthesized from public astronomy resources and mission data (NASA, ESA, peer-reviewed literature).')">Sources</button>
+            </div>
+        </div>
+
+        <div id="galaxy" class="screen expert">
+            <h1>Galaxies — Expert</h1>
+
+            <div class="section">
+                <h2>Galaxy Types & Features</h2>
+                <ul>
+                    <li>Spiral galaxies: disk + spiral arms, active star formation (Milky Way).</li>
+                    <li>Elliptical galaxies: older stars, little gas, spheroidal shapes.</li>
+                    <li>Irregular & dwarf galaxies: chaotic shapes, often satellites of larger galaxies.</li>
+                    <li>Galactic nuclei often host supermassive black holes; active nuclei produce quasars.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Milky Way','The Milky Way is a barred spiral galaxy with ~100–400 billion stars.')">Milky Way</button>
+                    <button onclick="info('Andromeda','Andromeda is the nearest large spiral galaxy; it will merge with the Milky Way in ~4.5 billion years.')">Andromeda</button>
+                    <button onclick="info('Quasars','Quasars are luminous centers of young galaxies powered by accreting supermassive black holes.')">Quasars</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Galactic Evolution & Interactions</h2>
+                <p>Galaxies grow via star formation and mergers; collisions can trigger starbursts and reshape galaxies.</p>
+                <div class="btn-group">
+                    <button onclick="info('Galaxy Collisions','Collisions are common on cosmic timescales and drive galaxy evolution.')">Collisions</button>
+                    <button onclick="info('Dark Matter Halo','Galaxies reside within massive dark matter halos that shape their dynamics.')">Dark Matter Halo</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="extras" class="screen grandmaster">
+            <h1>Extras & Deep Space — Grand Master</h1>
+
+            <div class="section">
+                <h2>Human Exploration & Technology</h2>
+                <ul>
+                    <li>Historic milestones: Sputnik (1957), Yuri Gagarin (1961), Apollo 11 (1969).</li>
+                    <li>Telescopes: Hubble, James Webb — reveal formation and chemistry of distant objects.</li>
+                    <li>Robotic explorers: Mars rovers, Cassini, Juno, New Horizons — close-up planetary science.</li>
+                    <li>Future: Artemis lunar return, crewed Mars ambitions, advanced propulsion concepts.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('James Webb','JWST observes infrared light to study early galaxies and exoplanet atmospheres.')">James Webb</button>
+                    <button onclick="info('Artemis','Artemis aims to return humans to the Moon and establish sustainable exploration.')">Artemis</button>
+                    <button onclick="info('Mars Rovers','Rovers study geology and search for signs of past life on Mars.')">Mars Rovers</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Speculative Physics & Ethics</h2>
+                <ul>
+                    <li>Wormholes & white holes remain theoretical; multiverse hypotheses explore cosmological variations.</li>
+                    <li>Ethics & law: space resources, planetary protection, and who benefits from exploration.</li>
+                    <li>Economics: satellites enable communications, Earth observation, and a growing space industry.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Wormholes','Wormholes are hypothetical tunnels in spacetime; they require exotic physics to remain open.')">Wormholes</button>
+                    <button onclick="info('Space Law','Space law governs activities; treaties address ownership and peaceful use.')">Space Law</button>
+                    <button onclick="info('Astrobiology','Astrobiology studies life elsewhere, biosignatures, and conditions for habitability.')">Astrobiology</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Cosmic Mysteries & Research</h2>
+                <ul>
+                    <li>What is dark matter and dark energy? How did the first stars and galaxies form?</li>
+                    <li>Are we alone? Ongoing surveys search for biosignatures and technosignatures.</li>
+                </ul>
+                <div class="btn-group">
+                    <button onclick="info('Dark Matter Research','Experiments underground and in space aim to detect dark matter particles.')">Dark Matter Research</button>
+                    <button onclick="info('Exoplanet Atmospheres','Spectroscopy reveals exoplanet atmospheres and potential biosignatures.')">Exoplanet Atmospheres</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="components" class="screen expert">
+            <h1>Components — Detailed Guide</h1>
+
+            <div class="section">
+                <h2>🌌 Detailed Guide to Every Component in Space</h2>
+
+                <h3>1. Fundamental Ingredients of the Universe</h3>
+                <ul>
+                    <li><strong>🔹 Ordinary Matter (Baryonic Matter)</strong><br>
+                        What it is: Matter made of protons, neutrons, electrons. This is everything we see—stars, planets, humans.<br>
+                        Fact: Makes up only ~5% of the universe. The rest is invisible (dark matter & dark energy).
+                    </li>
+
+                    <li><strong>🔹 Dark Matter</strong><br>
+                        What it is: Invisible, mysterious matter that doesn’t emit light but has gravity.<br>
+                        Evidence: Galaxies rotate too fast for visible matter alone → extra mass must exist.<br>
+                        Fact: ~27% of the universe. Still not directly detected—likely exotic particles.
+                    </li>
+
+                    <li><strong>🔹 Dark Energy</strong><br>
+                        What it is: A force causing the accelerated expansion of the universe.<br>
+                        Fact: ~68% of the universe. Discovered in 1998 when distant supernovae showed expansion is speeding up.
+                    </li>
+
+                    <li><strong>🔹 Radiation (Light)</strong><br>
+                        Types: Radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays.<br>
+                        Fact: Light from the Sun takes ~8 minutes to reach Earth.
+                    </li>
+
+                    <li><strong>🔹 Neutrinos</strong><br>
+                        Tiny, nearly massless particles produced in stars and nuclear reactions.<br>
+                        Fact: Trillions pass through your body every second without harm.
+                    </li>
+
+                    <li><strong>🔹 Cosmic Rays</strong><br>
+                        High-energy particles (protons, atomic nuclei) from supernovae, quasars, etc.<br>
+                        Fact: Can damage spacecraft electronics and astronauts’ DNA.
+                    </li>
+
+                    <li><strong>🔹 Gravitational Waves</strong><br>
+                        Ripples in spacetime from merging black holes or neutron stars.<br>
+                        Discovered: First detected in 2015 (LIGO observatory).<br>
+                        Fact: Einstein predicted them in 1916.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>2. Large-Scale Structures</h3>
+                <ul>
+                    <li><strong>🔹 Cosmic Web</strong><br>
+                        The largest known structure: filaments of galaxies and dark matter forming a vast network.<br>
+                        Fact: Galaxies are not evenly distributed, but form clusters along this web.
+                    </li>
+
+                    <li><strong>🔹 Superclusters</strong><br>
+                        Gigantic groups of galaxy clusters.<br>
+                        Example: Laniakea Supercluster (home of the Milky Way).<br>
+                        Fact: Span hundreds of millions of light-years.
+                    </li>
+
+                    <li><strong>🔹 Galaxy Clusters</strong><br>
+                        Groups of hundreds to thousands of galaxies.<br>
+                        Example: Virgo Cluster.<br>
+                        Fact: Held together by dark matter.
+                    </li>
+
+                    <li><strong>🔹 Galaxies</strong><br>
+                        Vast systems of stars, planets, gas, dust.<br>
+                        Types: Spiral (e.g., Milky Way), Elliptical, Irregular, Dwarf galaxies.<br>
+                        Fact: The Milky Way has ~100–400 billion stars.
+                    </li>
+
+                    <li><strong>🔹 Intergalactic Medium</strong><br>
+                        Thin gas and plasma between galaxies.<br>
+                        Fact: Contains most of the universe’s ordinary matter, though extremely spread out.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>3. Stars and Stellar Remnants</h3>
+                <ul>
+                    <li><strong>Protostars</strong> — Baby stars forming from collapsing gas clouds. Fact: Surrounded by disks where planets may form.</li>
+                    <li><strong>Main Sequence Stars</strong> — Stars fusing hydrogen into helium (e.g., the Sun). Fact: Most stars spend ~90% of their lives here.</li>
+                    <li><strong>Red Dwarfs</strong> — Small, cool stars. Fact: Most common stars in the universe (~70%).</li>
+                    <li><strong>Giants & Supergiants</strong> — Huge stars nearing the end of life. Fact: Betelgeuse is ~700× Sun radius.</li>
+                    <li><strong>White Dwarfs</strong> — Dense remains of medium stars. Fact: A teaspoon of white dwarf matter weighs tons.</li>
+                    <li><strong>Neutron Stars</strong> — Even denser remnants. Fact: A sugar-cube of neutron star matter weighs billions of tons.</li>
+                    <li><strong>Black Holes</strong> — Regions where gravity is so strong that not even light escapes. Types: Stellar, Intermediate, Supermassive. Fact: The Milky Way’s center has Sagittarius A*.</li>
+                    <li><strong>Star Clusters</strong> — Open clusters (young) and Globular clusters (ancient dense spheres).</li>
+                    <li><strong>Nebulae</strong> — Clouds of gas and dust: star-forming (Orion), planetary nebulae, supernova remnants. Fact: Called “stellar nurseries.”</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>4. Solar System Objects</h3>
+                <ul>
+                    <li><strong>Stars</strong> — Our Sun: a medium-sized yellow dwarf, ~4.6 billion years old.</li>
+                    <li><strong>Planets</strong> — Terrestrial: Mercury, Venus, Earth, Mars. Gas giants: Jupiter, Saturn. Ice giants: Uranus, Neptune.<br>Fact: Jupiter is so big that all other planets could fit inside it.</li>
+                    <li><strong>Moons</strong> — Over 200 in the Solar System. Examples: Europa (subsurface ocean), Titan (methane lakes), Ganymede (largest). Fact: Earth’s Moon stabilizes our planet’s tilt.</li>
+                    <li><strong>Dwarf Planets</strong> — Pluto, Eris, Ceres, Makemake, Haumea. Fact: Pluto is smaller than Earth’s Moon.</li>
+                    <li><strong>Asteroids</strong> — Rocky leftovers; Largest: Ceres. Fact: Near-Earth asteroids pose impact threats.</li>
+                    <li><strong>Comets</strong> — Ice + dust, develop glowing tails near the Sun. Famous: Halley’s Comet. Fact: Called “dirty snowballs.”</li>
+                    <li><strong>Meteoroids / Meteors / Meteorites</strong> — Meteoroid = space rock; Meteor = streak of light; Meteorite = survives impact on Earth.</li>
+                    <li><strong>Planetary Rings</strong> — Saturn’s rings: mostly ice and rock; also around Jupiter, Uranus, Neptune. Fact: Saturn’s rings are thin—only about 10 meters thick.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>5. Exoplanetary Systems</h3>
+                <ul>
+                    <li><strong>Exoplanets</strong> — Planets orbiting stars beyond our Sun. Types: Super-Earths, Hot Jupiters, Mini-Neptunes. Fact: Over 5,500 confirmed as of 2025.</li>
+                    <li><strong>Exomoons</strong> — Moons orbiting exoplanets (few candidates). Fact: Could be habitable even if their planet is not.</li>
+                    <li><strong>Debris Disks</strong> — Dust and leftover material around young stars. Fact: Similar to our Kuiper Belt.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>6. Exotic Cosmic Phenomena</h3>
+                <ul>
+                    <li><strong>Supernovae</strong> — Explosions when massive stars die. Fact: Can outshine entire galaxies for weeks.</li>
+                    <li><strong>Hypernovae</strong> — Even more powerful than supernovae.</li>
+                    <li><strong>Gamma-Ray Bursts (GRBs)</strong> — Brightest explosions in the universe. Fact: Release more energy than the Sun will in its lifetime (seconds to minutes).</li>
+                    <li><strong>Quasars</strong> — Bright centers powered by black holes. Fact: Shine brighter than entire galaxies.</li>
+                    <li><strong>Blazars</strong> — Quasars with jets pointed at Earth.</li>
+                    <li><strong>Magnetars</strong> — Neutron stars with extreme magnetic fields. Fact: Fields trillions of times stronger than Earth’s.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>7. Cosmic Backgrounds</h3>
+                <ul>
+                    <li><strong>CMB</strong> — Cosmic Microwave Background: faint glow left from the Big Bang. Fact: Proves the universe started ~13.8 billion years ago.</li>
+                    <li><strong>Cosmic Neutrino Background</strong> — Relic neutrinos from the early universe.</li>
+                    <li><strong>Cosmic Infrared / X-ray Backgrounds</strong> — Diffuse radiation from galaxies, quasars, stars.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>8. Human-Made Components</h3>
+                <ul>
+                    <li><strong>Satellites</strong> — For communication, GPS, earth observation. Fact: Over 9,000 active satellites orbit Earth.</li>
+                    <li><strong>Space Stations</strong> — ISS, Tiangong. Fact: ISS continuously inhabited since 2000.</li>
+                    <li><strong>Space Probes</strong> — Voyager 1, New Horizons. Fact: Voyager 1 is &gt;23 billion km away.</li>
+                    <li><strong>Space Debris</strong> — Dead satellites, rocket parts. Fact: Over 30,000 tracked objects &gt;10 cm.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>9. Speculative Components</h3>
+                <ul>
+                    <li><strong>Wormholes</strong> — Hypothetical shortcuts in spacetime. Fact: Allowed in Einstein’s equations but unproven.</li>
+                    <li><strong>White Holes</strong> — Opposite of black holes (theoretical); would expel matter.</li>
+                    <li><strong>Multiverse</strong> — Idea our universe may be one of many. Purely theoretical.</li>
+                    <li><strong>Strange Matter</strong> — Hypothetical matter made of strange quarks; could exist inside neutron stars.</li>
+                </ul>
+            </div>
+
+            <!-- Official NASA / ESA resources -->
+            <div class="section">
+                <h3>Official Resources — NASA & ESA</h3>
+                <p>Trusted sites for mission updates, data, education and images.</p>
+                <div class="btn-group">
+                    <button onclick="window.open('https://www.nasa.gov', '_blank', 'noopener')">NASA — Home</button>
+                    <button onclick="window.open('https://science.nasa.gov', '_blank', 'noopener')">NASA — Science</button>
+                    <button onclick="window.open('https://www.nasa.gov/missions', '_blank', 'noopener')">NASA — Missions</button>
+
+                    <button onclick="window.open('https://www.esa.int', '_blank', 'noopener')">ESA — Home</button>
+                    <button onclick="window.open('https://sci.esa.int', '_blank', 'noopener')">ESA — Science & Tech</button>
+                    <button onclick="window.open('https://www.esa.int/Science_Exploration', '_blank', 'noopener')">ESA — Space Science</button>
+                </div>
+                <small class="note">Opens in a new tab. Use these for authoritative articles, mission pages, datasets and learning resources.</small>
+            </div>
+
+            <div class="btn-group">
+                <button onclick="info('Components Overview','This section collects detailed, categorized descriptions of all major components in space.')">Overview</button>
+                <button onclick="info('Sources','Content synthesized from public astronomy resources and mission data (NASA, ESA, peer-reviewed literature).')">Sources</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId){
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(screenId);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.navbar button').forEach(b => b.classList.remove('active'));
+            const btn = document.getElementById('btn-' + screenId);
+            if(btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function info(title, text){
+            const msg = title ? (title + '\n\n' + text) : text;
+            alert(msg);
+        }
+    </script>
+</body>
+</html>
